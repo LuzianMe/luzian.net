@@ -73,4 +73,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/payment/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/payment/"/>
   </url>
+  <url>
+    <loc>https://luzian.net/homelab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/homelab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/homelab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/homelab/"/>
+  </url>
+  <url>
+    <loc>https://luzian.net/es/homelab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/homelab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/homelab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/homelab/"/>
+  </url>
 </urlset>

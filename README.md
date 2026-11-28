@@ -10,6 +10,8 @@ Pages are plain hand-written HTML, English in the top folders and Spanish under 
 - A new page: copy a similar one, keep the markers, add it to `PAGES` (and `SITEMAP`) in `scripts/sync_pages.py`, run the script.
 - Page titles, descriptions, text and page-only scripts belong to the page itself.
 
+`homelab/` (and `es/homelab/`) is the homelab story, a full-screen animation in one file with its own head: it has no shared parts and is listed in `STANDALONE` in `scripts/sync_pages.py`. It is not edited here: it is built from the homelab's own repository, which stops the build if a private detail is in it. Home's "My Homelab" tile opens it.
+
 ## Checks
 
 Two checks run on every pull request (workflow "Site checks"):
