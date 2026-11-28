@@ -46,6 +46,10 @@ PAGES = {
 # Pages listed in sitemap.xml (each with its twin in the other language)
 SITEMAP = ['index.html', 'career/index.html', 'setup/index.html', 'setup/homelab/index.html', 'contact/index.html', 'payment/index.html']
 
+# Full-screen pages with their own head and no shared parts, listed in the sitemap too: homelab/ is the homelab story, built
+# and checked for private details in the homelab's own repository (like notes-graph/)
+STANDALONE = ['homelab']
+
 TEXT = {
     'en': {
         'nav_label': 'Main Navigation', 'nav': ['Home', 'Career', 'Contact'],
@@ -240,8 +244,7 @@ def sitemap():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<!-- Written by scripts/sync_pages.py: every page in both languages, with its twin -->',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for page in SITEMAP:
-        key = PAGES[page][1]
+    for key in [PAGES[page][1] for page in SITEMAP] + STANDALONE:
         for lang in ('en', 'es'):
             lines.append('  <url>')
             lines.append(f'    <loc>{SITE}{address(lang, key)}</loc>')
