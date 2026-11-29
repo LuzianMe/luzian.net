@@ -1,5 +1,6 @@
-# Everything is open to search engines.
+# Everything is open to search engines, except the voice clips of the homelab story.
 User-agent: *
 Allow: /
+Disallow: /homelab/voice/
 
 Sitemap: https://luzian.net/sitemap.xml
