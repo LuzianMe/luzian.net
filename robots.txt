@@ -1,6 +1,7 @@
-# Everything is open to search engines, except the voice clips of the homelab story.
+# Everything is open to search engines, except the voice clips of the homelab and Myco Notes stories.
 User-agent: *
 Allow: /
 Disallow: /homelab/voice/
+Disallow: /myco-notes/voice/
 
 Sitemap: https://luzian.net/sitemap.xml

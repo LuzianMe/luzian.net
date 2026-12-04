@@ -12,6 +12,8 @@ Pages are plain hand-written HTML, English in the top folders and Spanish under 
 
 `homelab/` (and `es/homelab/`) is the homelab story, a full-screen animation in one file with its own head: it has no shared parts and is listed in `STANDALONE` in `scripts/sync_pages.py`. It is not edited here: it is built from the homelab's own repository, which stops the build if a private detail is in it. Home's "My Homelab" tile and Homelab tag open it. It follows the site's language and Water / Fire choices and has its own buttons for both. It opens on a start screen (and returns to it at the end) where the visitor chooses a voice-over (an AI clone of the owner's voice, labelled on the page) and background sound with effects; the clips in `homelab/voice/` load only when the voice is on, and `robots.txt` asks search engines to skip them.
 
+`myco-notes/` (and `es/myco-notes/`) is the Myco Notes story, built the same way and in the same player (from `scripts/myco-story/` of the homelab's repository, which stops the build on a private detail): what the notes are, a day with them, the files, the graph, the wiki, other projects and the links. It is listed in `STANDALONE` too, Home's Myco Notes tag opens it, and its clips in `myco-notes/voice/` are skipped by `robots.txt` like the homelab story's. At its end it stays on the links instead of going back to the start screen.
+
 ## Checks
 
 Two checks run on every pull request (workflow "Site checks"):

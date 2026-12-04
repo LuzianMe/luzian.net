@@ -85,4 +85,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/homelab/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/homelab/"/>
   </url>
+  <url>
+    <loc>https://luzian.net/myco-notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/myco-notes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/myco-notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/myco-notes/"/>
+  </url>
+  <url>
+    <loc>https://luzian.net/es/myco-notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/myco-notes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/myco-notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/myco-notes/"/>
+  </url>
 </urlset>
