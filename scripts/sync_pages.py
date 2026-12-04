@@ -46,9 +46,9 @@ PAGES = {
 # Pages listed in sitemap.xml (each with its twin in the other language)
 SITEMAP = ['index.html', 'career/index.html', 'setup/index.html', 'setup/homelab/index.html', 'contact/index.html', 'payment/index.html']
 
-# Full-screen pages with their own head and no shared parts, listed in the sitemap too: homelab/ is the homelab story, built
+# Full-screen pages with their own head and no shared parts, listed in the sitemap too: homelab/ is the homelab story and myco-notes/ the Myco Notes story, built
 # and checked for private details in the homelab's own repository (like notes-graph/)
-STANDALONE = ['homelab']
+STANDALONE = ['homelab', 'myco-notes']
 
 TEXT = {
     'en': {
