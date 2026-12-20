@@ -48,26 +48,26 @@ SITEMAP = ['index.html', 'career/index.html', 'setup/index.html', 'setup/homelab
 
 # Full-screen pages with their own head and no shared parts, listed in the sitemap too: homelab/ is the homelab story and myco-notes/ the Myco Notes story, built
 # and checked for private details in the homelab's own repository (like notes-graph/)
-STANDALONE = ['homelab', 'myco-notes']
+STANDALONE = ['homelab', 'myco-notes', 'diaries']
 
 TEXT = {
     'en': {
-        'nav_label': 'Main Navigation', 'nav': ['Home', 'Career', 'Contact'],
+        'nav_label': 'Main Navigation', 'nav': ['Home', 'Career', 'Contact', 'Diaries'],
         'language': 'Language', 'other_title': 'Ver en español',
         'rights': 'All rights reserved.', 'payments': 'Payments', 'calm': 'Calm mode',
         'image_alt': 'Luzian logo over a glowing ouroboros', 'locale': 'en_US',
         'skip': 'Skip to content',
     },
     'es': {
-        'nav_label': 'Navegación principal', 'nav': ['Inicio', 'Trayectoria', 'Contacto'],
+        'nav_label': 'Navegación principal', 'nav': ['Inicio', 'Trayectoria', 'Contacto', 'Diarios'],
         'language': 'Idioma', 'other_title': 'View in English',
         'rights': 'Todos los derechos reservados.', 'payments': 'Pagos', 'calm': 'Modo tranquilo',
         'image_alt': 'Logotipo de Luzian sobre un ouroboros luminoso', 'locale': 'es_MX',
         'skip': 'Saltar al contenido',
     },
 }
-NAV_KEYS = ['home', 'career', 'contact']
-NAV_PATHS = ['', 'career/', 'contact/']
+NAV_KEYS = ['home', 'career', 'contact', 'diaries']
+NAV_PATHS = ['', 'career/', 'contact/', 'diaries/']
 COPYRIGHT_YEAR = '2026'   # the pages update it to the current year when they load
 
 
