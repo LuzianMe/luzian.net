@@ -1874,23 +1874,26 @@ html.fire-drawn[data-theme="fire"] :is(.ember-glow, .depth-veil) {
 
 /* Spanish labels are longer, so the three nav buttons get slightly tighter spacing on phones */
 @media (max-width: 480px) {
-  .nav-pill {
-    padding: 0.45rem 0.9rem;
+  .nav-pills {
+    gap: 0.15rem;
   }
 
-  html[lang="es"] .nav-pills {
-    gap: 0.2rem;
+  .nav-pill {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
   }
 
   html[lang="es"] .nav-pill {
-    padding: 0.45rem 0.6rem;
+    padding: 0.45rem 0.42rem;
   }
 }
 
 @media (max-width: 340px) {
+  .nav-pill,
   html[lang="es"] .nav-pill {
-    padding: 0.45rem 0.5rem;
-    font-size: 0.75rem;
+    padding: 0.45rem 0.3rem;
+    font-size: 0.65rem;
   }
 }
 
