@@ -22,6 +22,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_feeds  # noqa: E402  (diary feeds and the list of public entries)
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://luzian.net'
 PRELOAD_FONTS = ('saira-400-600', 'orbitron-500-700', 'chakra-petch-600')   # on every page, above the fold
@@ -244,10 +247,12 @@ def sitemap():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<!-- Written by scripts/sync_pages.py: every page in both languages, with its twin -->',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for key in [PAGES[page][1] for page in SITEMAP] + STANDALONE:
+    for key in [PAGES[page][1] for page in SITEMAP] + STANDALONE + [f'diaries/{slug}' for slug in build_feeds.entries()]:
         for lang in ('en', 'es'):
             lines.append('  <url>')
             lines.append(f'    <loc>{SITE}{address(lang, key)}</loc>')
+            if key.startswith('diaries/'):
+                lines.append(f'    <lastmod>{key.split("/")[1]}</lastmod>')
             for alt in ('en', 'es'):
                 lines.append(f'    <xhtml:link rel="alternate" hreflang="{alt}" href="{SITE}{address(alt, key)}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{address("en", key)}"/>')
@@ -321,6 +326,14 @@ def run(write):
             print('updated sitemap.xml')
         else:
             problems.append('sitemap.xml is out of step (run python3 scripts/sync_pages.py)')
+    for rel, expected in build_feeds.feeds().items():
+        feed_path = ROOT / rel
+        if not feed_path.exists() or feed_path.read_text(encoding='utf-8') != expected:
+            if write:
+                feed_path.write_text(expected, encoding='utf-8')
+                print(f'updated {rel}')
+            else:
+                problems.append(f'{rel} is out of step (run python3 scripts/sync_pages.py)')
     return problems
 
 
