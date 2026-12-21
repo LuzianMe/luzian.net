@@ -110,7 +110,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 #time.fold{grid-template-columns:auto 1fr;grid-template-areas:"p w";padding:5px 36px 5px 8px}#time.fold #when{justify-self:start}#time.fold #tfold{top:5px}
 .tfolded #panel{bottom:56px}.tfolded #hint{bottom:60px}
 }
-</style>
+#ringintro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg,#0a0f0d);transition:opacity .7s}#ringintro.out{opacity:0;pointer-events:none}#ringintro img{width:min(96vw,74vh);height:auto}</style>
 <script>(function(){   /* embed mode (?embed=1, or a public graph): only the network; ?interactive=0: no pointer, wheel or touch handling */
   var r=document.documentElement,q=null;try{q=new URLSearchParams(location.search)}catch(e){}
   if(true||q&&q.get("embed")==="1")r.setAttribute("data-embed","1");
@@ -1413,5 +1413,5 @@ showHint();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBar);
 })();
 </script>
-</body>
+<script>/*ring-seal*/(function(){if(window.parent!==window)return;try{if(sessionStorage.getItem('ring-intro')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;sessionStorage.setItem('ring-intro','1')}catch(e){return}var d=document.createElement('div');d.id='ringintro';var i=new Image();i.alt='';i.src='/assets/ring-seal.svg';d.appendChild(i);document.body.appendChild(d);function end(){d.classList.add('out');setTimeout(function(){d.remove()},800)}d.onclick=end;setTimeout(end,3300)})();</script></body>
 </html>
