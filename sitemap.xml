@@ -97,44 +97,4 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/myco-notes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/myco-notes/"/>
   </url>
-  <url>
-    <loc>https://luzian.net/diaries/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/diaries/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/diaries/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/diaries/"/>
-  </url>
-  <url>
-    <loc>https://luzian.net/es/diaries/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/diaries/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/diaries/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/diaries/"/>
-  </url>
-  <url>
-    <loc>https://luzian.net/diaries/2026-12-20/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/diaries/2026-12-20/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/diaries/2026-12-20/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/diaries/2026-12-20/"/>
-  </url>
-  <url>
-    <loc>https://luzian.net/es/diaries/2026-12-20/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/diaries/2026-12-20/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/diaries/2026-12-20/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/diaries/2026-12-20/"/>
-  </url>
-  <url>
-    <loc>https://luzian.net/diaries/2026-12-19/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/diaries/2026-12-19/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/diaries/2026-12-19/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/diaries/2026-12-19/"/>
-  </url>
-  <url>
-    <loc>https://luzian.net/es/diaries/2026-12-19/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://luzian.net/diaries/2026-12-19/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://luzian.net/es/diaries/2026-12-19/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://luzian.net/diaries/2026-12-19/"/>
-  </url>
 </urlset>
