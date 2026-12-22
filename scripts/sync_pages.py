@@ -23,7 +23,6 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import build_feeds  # noqa: E402  (diary feeds and the list of public entries)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://luzian.net'
@@ -51,7 +50,7 @@ SITEMAP = ['index.html', 'career/index.html', 'setup/index.html', 'setup/homelab
 
 # Full-screen pages with their own head and no shared parts, listed in the sitemap too: homelab/ is the homelab story and myco-notes/ the Myco Notes story, built
 # and checked for private details in the homelab's own repository (like notes-graph/)
-STANDALONE = ['homelab', 'myco-notes', 'diaries']
+STANDALONE = ['homelab', 'myco-notes']
 
 TEXT = {
     'en': {
@@ -71,6 +70,8 @@ TEXT = {
 }
 NAV_KEYS = ['home', 'career', 'contact', 'diaries']
 NAV_PATHS = ['', 'career/', 'contact/', 'diaries/']
+# The Diaries moved to their own site on 2026-12-22 (github.com/LuzianMe/myco-mind.net); diaries/ here only holds bridge pages that forward there
+NAV_EXTERNAL = {'diaries': ('https://myco-mind.net/', 'https://myco-mind.net/es/')}
 COPYRIGHT_YEAR = '2026'   # the pages update it to the current year when they load
 
 
@@ -142,11 +143,13 @@ def part_nav(lang, key, tag):
     lines = [(0, f'<a class="skip-link" href="#main">{t["skip"]}</a>'),
              (0, f'<nav class="nav-container" aria-label="{t["nav_label"]}">'), (1, '<ul class="nav-pills">')]
     for i, nav_key in enumerate(NAV_KEYS):
-        href = prefix(lang) + NAV_PATHS[i]
+        ext = NAV_EXTERNAL.get(nav_key)
+        href = ext[lang == 'es'] if ext else prefix(lang) + NAV_PATHS[i]
         if key == '404':
             # One 404 page serves both languages; its script switches to Spanish under /es/
             es = TEXT['es']['nav'][i]
-            lines.append((2, f'<li><a href="{href}" class="nav-pill" data-es="{es}" data-es-href="/es/{NAV_PATHS[i]}">{t["nav"][i]}</a></li>'))
+            es_href = ext[1] if ext else f'/es/{NAV_PATHS[i]}'
+            lines.append((2, f'<li><a href="{href}" class="nav-pill" data-es="{es}" data-es-href="{es_href}">{t["nav"][i]}</a></li>'))
         elif nav_key == key:
             lines.append((2, f'<li><a href="{href}" class="nav-pill active">{t["nav"][i]}</a></li>'))
         else:
@@ -247,7 +250,7 @@ def sitemap():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<!-- Written by scripts/sync_pages.py: every page in both languages, with its twin -->',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for key in [PAGES[page][1] for page in SITEMAP] + STANDALONE + [f'diaries/{slug}' for slug in build_feeds.entries()]:
+    for key in [PAGES[page][1] for page in SITEMAP] + STANDALONE:
         for lang in ('en', 'es'):
             lines.append('  <url>')
             lines.append(f'    <loc>{SITE}{address(lang, key)}</loc>')
@@ -326,14 +329,6 @@ def run(write):
             print('updated sitemap.xml')
         else:
             problems.append('sitemap.xml is out of step (run python3 scripts/sync_pages.py)')
-    for rel, expected in build_feeds.feeds().items():
-        feed_path = ROOT / rel
-        if not feed_path.exists() or feed_path.read_text(encoding='utf-8') != expected:
-            if write:
-                feed_path.write_text(expected, encoding='utf-8')
-                print(f'updated {rel}')
-            else:
-                problems.append(f'{rel} is out of step (run python3 scripts/sync_pages.py)')
     return problems
 
 
